@@ -32,9 +32,15 @@ jobs:
           test -s site.zip
           mkdir -p _site
           unzip -q site.zip -d _site
+          if [ ! -s _site/assets/lycium-logo-icon.png ]; then
+            cp publication-assets/lycium-logo-icon.png _site/assets/lycium-logo-icon.png
+          fi
+          test -s _site/assets/lycium-logo-icon.png
           test -s _site/index.html
           test -s _site/assets/hero-bouture.webp
-          test -s _site/documents/presentation-17-planches-web.pdf
+          test -s _site/documents/presentation-22-planches-web.pdf
+          test -s _site/documents/essai-coviabilite-edition-lecture-v1-2.pdf
+          test -s _site/documents/bibliographie-commentee.pdf
           touch _site/.nojekyll
 
       - name: Configurer GitHub Pages
@@ -50,3 +56,4 @@ jobs:
       - name: Publier
         id: deployment
         uses: actions/deploy-pages@v4
+
